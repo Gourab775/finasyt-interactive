@@ -1,7 +1,8 @@
 {
-  "name": "interactive",
+  "name": "finasyt-interactive",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Lithos interactive geology discovery platform — immersive scroll-driven experience with modular sections and responsive storytelling.",
   "type": "module",
   "scripts": {
     "dev": "vite",
