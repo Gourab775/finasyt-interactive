@@ -2,7 +2,7 @@
 
 Immersive, scroll-driven discovery platform exploring geology, field guides, and curated learning journeys with fluid interactions, reveal effects, and responsive storytelling.
 
-**Live Demo:** https://gourab775.github.io/finasyt-interactive
+**Live Demo:** https://finasyt-interactive.vercel.app
 
 **Category:** Education / Interactive Experience
 
@@ -108,7 +108,7 @@ npm run build
 # deploy dist/ to gh-pages branch
 ```
 
-Live Demo: https://gourab775.github.io/finasyt-interactive
+Live Demo: https://finasyt-interactive.vercel.app
 
 ### EdgeOne / Static Hosts
 
