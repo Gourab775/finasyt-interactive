@@ -117,25 +117,28 @@ function App() {
         </div>
       </div>
 
-      <section className="relative w-full bg-black overflow-hidden" style={{ height: '100dvh', minHeight: '100dvh' }}>
+      <section className="relative w-full flex flex-col bg-black" style={{ height: '100dvh', minHeight: '100dvh' }}>
         <div className="absolute inset-0 bg-center bg-cover bg-no-repeat hero-zoom" style={{ backgroundImage: `url(${BG_IMAGE_1})`, zIndex: 10 }} />
         <div className="absolute inset-0 bg-black/30" style={{ zIndex: 11 }} />
         <RevealLayer image={BG_IMAGE_2} cursorX={cursorPos.x} cursorY={cursorPos.y} />
 
-        <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-5 pointer-events-none" style={{ zIndex: 50 }}>
-          <h1 className="text-white leading-[0.95]">
+        <div className="relative flex-1 flex flex-col justify-center items-center text-center px-5" style={{ zIndex: 50 }}>
+          <h1 className="text-white leading-[0.95] pointer-events-none">
             <span className="block font-playfair italic font-normal text-5xl sm:text-7xl md:text-8xl lg:text-9xl hero-anim hero-reveal" style={{ letterSpacing: '-0.05em', animationDelay: '0.25s' }}>Layers hold</span>
             <span className="block font-normal text-5xl sm:text-7xl md:text-8xl lg:text-9xl -mt-1 hero-anim hero-reveal" style={{ letterSpacing: '-0.08em', animationDelay: '0.42s' }}>tales of time</span>
           </h1>
         </div>
 
-        <div className="hidden sm:flex absolute bottom-10 left-8 md:left-12 lg:left-16 max-w-[280px] hero-anim hero-fade flex-col gap-3" style={{ zIndex: 50, animationDelay: '0.7s' }}>
-          <p className="text-sm text-white/80 leading-relaxed">Every layer of sediment records a chapter of our planet, from ancient seabeds to drifting ash, layered across millions of years beneath us.</p>
-        </div>
-
-        <div className="absolute bottom-10 sm:bottom-10 left-5 right-5 sm:left-auto sm:right-8 md:right-12 lg:right-16 max-w-full sm:max-w-[280px] flex flex-col items-start gap-4 hero-anim hero-fade" style={{ zIndex: 50, animationDelay: '0.85s' }}>
-          <p className="text-xs sm:text-sm text-white/80 leading-relaxed">Our interactive maps let you peel back the crust to trace how stones, fossils, and deep time combine to shape the ground beneath your feet.</p>
-          <button onClick={() => scrollTo('#course')} className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30">Start Digging</button>
+        <div className="relative px-5 sm:px-8 md:px-12 lg:px-16 pb-24 sm:pb-12" style={{ zIndex: 50 }}>
+          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="hidden sm:block max-w-[280px] hero-anim hero-fade" style={{ animationDelay: '0.7s' }}>
+              <p className="text-sm text-white/80 leading-relaxed">Every layer of sediment records a chapter of our planet, from ancient seabeds to drifting ash, layered across millions of years beneath us.</p>
+            </div>
+            <div className="max-w-full sm:max-w-[280px] flex flex-col items-start gap-4 hero-anim hero-fade" style={{ animationDelay: '0.85s' }}>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">Our interactive maps let you peel back the crust to trace how stones, fossils, and deep time combine to shape the ground beneath your feet.</p>
+              <button onClick={() => scrollTo('#course')} className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30">Start Digging</button>
+            </div>
+          </div>
         </div>
 
         <div className="absolute bottom-5 left-1/2 -translate-x-1/2 hero-anim hero-fade" style={{ zIndex: 50, animationDelay: '1.1s' }}>
