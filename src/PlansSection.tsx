@@ -1,6 +1,8 @@
 import { Check } from 'lucide-react'
 import GlossySection from './GlossySection'
 
+const SECTION_BG = 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600&q=80'
+
 const plans = [
   { name: 'Prospector', price: 'Free', period: '', desc: 'Perfect for curious beginners dipping their pick into geology.', features: ['2 beginner courses', '1 field guide', 'Community forum access', 'Monthly newsletter'], cta: 'Start Free', highlighted: false },
   { name: 'Geologist', price: '$12', period: '/mo', desc: 'For dedicated learners ready to dig deeper into Earth\'s secrets.', features: ['All courses (beginner → advanced)', 'Unlimited field guides', 'Interactive 3D rock models', 'Live Q&A sessions', 'Downloadable field maps', 'Priority support'], cta: 'Subscribe', highlighted: true },
@@ -9,18 +11,18 @@ const plans = [
 
 export default function PlansSection() {
   return (
-    <GlossySection id="plans" className="py-20 sm:py-28 px-5 sm:px-10 md:px-16">
+    <GlossySection id="plans" bgImage={SECTION_BG} className="py-20 sm:py-28 px-5 sm:px-10 md:px-16">
       <div className="max-w-6xl mx-auto">
-        <p className="text-[#e8702a] text-sm font-medium tracking-widest uppercase mb-3">Pricing</p>
-        <h2 className="font-playfair italic text-4xl sm:text-5xl md:text-6xl leading-tight mb-4" style={{ letterSpacing: '-0.04em' }}>
+        <p className="text-[#e8702a] text-sm font-medium tracking-widest uppercase mb-3 section-fade">Pricing</p>
+        <h2 className="font-playfair italic text-4xl sm:text-5xl md:text-6xl leading-tight mb-4 section-fade section-fade-delay-1" style={{ letterSpacing: '-0.04em' }}>
           Choose Your<br />Expedition
         </h2>
-        <p className="text-white/60 max-w-xl text-base sm:text-lg mb-12 sm:mb-16 leading-relaxed">
+        <p className="text-white/60 max-w-xl text-base sm:text-lg mb-12 sm:mb-16 leading-relaxed section-fade section-fade-delay-2">
           From casual explorer to professional researcher — there's a path for every kind of rock enthusiast.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {plans.map((p) => (
-            <div key={p.name} className={`relative rounded-2xl p-6 sm:p-8 border transition-all duration-300 ${p.highlighted ? 'bg-[#e8702a]/[0.06] border-[#e8702a]/40 shadow-xl shadow-[#e8702a]/10' : 'bg-white/[0.03] border-white/10 hover:border-white/20 hover:shadow-lg'}`}>
+          {plans.map((p, i) => (
+            <div key={p.name} className={`relative rounded-2xl p-6 sm:p-8 border transition-all duration-300 section-fade section-fade-delay-${Math.min(i + 2, 3)} ${p.highlighted ? 'bg-[#e8702a]/[0.06] border-[#e8702a]/40 shadow-xl shadow-[#e8702a]/10' : 'bg-white/[0.03] border-white/10 hover:border-white/20 hover:shadow-lg'}`}>
               {p.highlighted && <span className="absolute -top-3 left-6 bg-[#e8702a] text-white text-xs font-semibold px-3 py-1 rounded-full">Most Popular</span>}
               <h3 className="text-lg font-semibold mb-1">{p.name}</h3>
               <div className="flex items-baseline gap-1 mb-3">
