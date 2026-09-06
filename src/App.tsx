@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import RevealLayer from './RevealLayer'
-import CourseSection from './CourseSection'
-import FieldGuidesSection from './FieldGuidesSection'
-import GeologySection from './GeologySection'
-import PlansSection from './PlansSection'
-import LiveTourSection from './LiveTourSection'
-import Footer from './Footer'
 
 const BG_IMAGE_1 =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85'
@@ -60,29 +54,19 @@ function App() {
     return () => { document.body.style.overflow = '' }
   }, [mobileOpen])
 
-  const scrollTo = (href: string) => {
-    setMobileOpen(false)
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  const scrollToTop = () => {
-    setMobileOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
-    <div className="min-h-screen bg-black tracking-[-0.02em]" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="bg-black tracking-[-0.02em]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <nav className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between p-4 sm:p-5">
-        <button onClick={scrollToTop} className="flex items-center gap-2 cursor-pointer">
+        <div className="flex items-center gap-2">
           <svg width="26" height="26" viewBox="0 0 256 256" fill="#ffffff">
             <path d="M 256 256 L 128 256 L 0 128 L 128 128 Z M 256 128 L 128 128 L 0 0 L 128 0 Z" />
           </svg>
           <span className="text-white text-2xl font-playfair italic">Lithos</span>
-        </button>
+        </div>
 
         <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-white/15 backdrop-blur-md border border-white/20 rounded-full px-2 py-2 items-center gap-1">
           {navLinks.map((link) => (
-            <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); scrollTo(link.href) }}
+            <a key={link.label} href={link.href}
               className="text-white/70 hover:bg-white/15 hover:text-white transition-colors px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">
               {link.label}
             </a>
@@ -106,7 +90,7 @@ function App() {
         </div>
         <div className="flex flex-col p-5 gap-1">
           {navLinks.map((link) => (
-            <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); scrollTo(link.href) }}
+            <a key={link.label} href={link.href}
               className="text-white/70 hover:bg-white/10 hover:text-white transition-colors px-4 py-3 rounded-xl text-base font-medium">
               {link.label}
             </a>
@@ -117,7 +101,7 @@ function App() {
         </div>
       </div>
 
-      <section className="relative w-full flex flex-col bg-black" style={{ height: '100dvh', minHeight: '100dvh' }}>
+      <section className="relative w-full flex flex-col bg-black overflow-hidden" style={{ height: '100dvh', minHeight: '100dvh' }}>
         <div className="absolute inset-0 bg-center bg-cover bg-no-repeat hero-zoom" style={{ backgroundImage: `url(${BG_IMAGE_1})`, zIndex: 10 }} />
         <div className="absolute inset-0 bg-black/30" style={{ zIndex: 11 }} />
         <RevealLayer image={BG_IMAGE_2} cursorX={cursorPos.x} cursorY={cursorPos.y} />
@@ -136,7 +120,7 @@ function App() {
             </div>
             <div className="max-w-full sm:max-w-[280px] flex flex-col items-start gap-4 hero-anim hero-fade" style={{ animationDelay: '0.85s' }}>
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed">Our interactive maps let you peel back the crust to trace how stones, fossils, and deep time combine to shape the ground beneath your feet.</p>
-              <button onClick={() => scrollTo('#course')} className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30">Start Digging</button>
+              <button className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 pointer-events-auto">Start Digging</button>
             </div>
           </div>
         </div>
@@ -147,13 +131,6 @@ function App() {
           </div>
         </div>
       </section>
-
-      <CourseSection />
-      <FieldGuidesSection />
-      <GeologySection />
-      <PlansSection />
-      <LiveTourSection />
-      <Footer />
     </div>
   )
 }
